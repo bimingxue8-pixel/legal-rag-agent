@@ -1,0 +1,15 @@
+# 仅后端服务所需（不含 llama_index 等重依赖；真实模式请使用项目 .venv，其已包含）
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-dotenv>=1.0
+pymysql>=1.1
+sqlalchemy>=2.0
+bcrypt>=4.1
+PyJWT>=2.8
+
+# ---------------- 真实模式（MOCK_MODE=false）额外依赖 ----------------
+# 向量库已由 Chroma 换成 Milvus，请在项目 .venv 中安装（兼容 llama-index-core 0.12.x）：
+#   pip install "llama-index-vector-stores-milvus==0.6.1" "pymilvus==2.5.14"
+# 注意：pymilvus 2.6 移除了 ORM 连接的自动注册，会与该集成包混用的 Collection() 冲突，
+#       报错 "should create connection first"，因此固定 2.5.14。
+# 运行前先启动 Milvus（D:\Milvus\start.bat），再执行 migrate_chroma_to_milvus.py 迁移历史数据。
