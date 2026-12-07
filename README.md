@@ -1,4 +1,4 @@
-# bmx-first-repo
+# legal-rag-agent
 
 劳动法知识库 + ReAct Agent 智能问答系统（后端）。面向劳动法咨询的可溯源、防幻觉、多租户 RAG 问答服务，提供 FastAPI REST 接口与 SSE 流式问答。
 
